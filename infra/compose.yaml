@@ -1,0 +1,40 @@
+name: dscreen
+services:
+  api:
+    build: ..
+    network_mode: host
+    env_file:
+      - .env
+      - .env.discord
+    volumes:
+      - ../data:/data
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    logging: &logging
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+  livekit:
+    image: livekit/livekit-server:v1.13.10
+    command: --config /etc/livekit.yaml
+    network_mode: host
+    volumes:
+      - ./livekit.yaml:/etc/livekit.yaml:ro
+    restart: unless-stopped
+    logging: *logging
+  caddy:
+    build:
+      context: ..
+      dockerfile: Dockerfile.web
+    network_mode: host
+    env_file: .env
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+    logging: *logging
+volumes:
+  caddy_data:
+  caddy_config:

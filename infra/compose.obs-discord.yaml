@@ -1,0 +1,19 @@
+services:
+  api:
+    environment:
+      OBS_RELAY_ENABLED: 'true'
+  obs-relay:
+    build: ../obs-relay
+    network_mode: host
+    env_file:
+      - .env
+      - .env.discord
+    environment:
+      OBS_RELAY_API: http://127.0.0.1:3001
+    depends_on:
+      api:
+        condition: service_started
+      ingress:
+        condition: service_started
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]

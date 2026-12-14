@@ -1,0 +1,6 @@
+redis:
+  address: 127.0.0.1:6379
+rtmp_port: 1935
+whip_port: 18080
+http_relay_port: 19090
+health_port: 18081

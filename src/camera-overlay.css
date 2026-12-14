@@ -1,0 +1,11 @@
+.camera-overlay{position:absolute;z-index:2;aspect-ratio:16/9;max-width:min(65%,151cqh);max-height:85%;overflow:hidden;border:1px solid #b8a1ff75;border-radius:9px;background:#101116;box-shadow:0 4px 22px #0009}
+.camera-overlay-surface{position:absolute;inset:0;container-type:size;pointer-events:none}
+.camera-overlay .camera-handle{position:absolute;z-index:2;display:grid;place-items:center;width:32px;height:26px;border:1px solid #b8a1ff45;border-radius:6px;background:#181321df;color:#eee4ff;pointer-events:auto;touch-action:none;user-select:none}
+.camera-overlay .camera-move{top:3px;left:3px;cursor:grab}
+.camera-overlay.adjusting .camera-move{cursor:grabbing}
+.camera-overlay .camera-resize{bottom:3px;right:3px;cursor:nwse-resize}
+.camera-overlay .camera-handle:focus-visible{outline:2px solid #b8a1ff;outline-offset:-2px}
+.stream-viewer .stage.screen-player .camera-overlay-surface .camera-overlay video{object-fit:contain}
+.controls .control-buttons{flex-wrap:wrap;justify-content:center}
+.stream-viewer .stage.screen-player .camera-overlay-surface .camera-overlay .relay-canvas{object-fit:contain}
+.activity-camera-preview{width:100%;aspect-ratio:16/9;object-fit:contain;background:#101116;border-radius:7px;margin-bottom:8px}

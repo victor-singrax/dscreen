@@ -1,0 +1,42 @@
+{
+  "name": "dscreen",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n web,api \"vite --host 127.0.0.1\" \"tsx watch --env-file=.env server/index.ts\"",
+    "build": "tsc --noEmit && vite build",
+    "start": "tsx --env-file=.env server/index.ts",
+    "test": "tsx --test server/sharedRooms.test.ts server/discord.test.ts server/app.test.ts src/shareQuality.test.ts src/microphoneSettings.test.ts src/streamLayout.test.ts src/streamAudio.test.ts src/captureGeometry.test.ts src/streamStats.test.ts src/activityRelay.test.ts",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "@discord/embedded-app-sdk": "^2.5.0",
+    "@fastify/cors": "^11.0.0",
+    "@fastify/rate-limit": "^10.0.0",
+    "@fastify/websocket": "^11.3.4",
+    "@livekit/components-react": "^2.9.0",
+    "@livekit/protocol": "1.52.1",
+    "fastify": "^5.0.0",
+    "livekit-client": "^2.15.0",
+    "livekit-server-sdk": "^2.14.0",
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tsx": "^4.20.0"
+  },
+  "devDependencies": {
+    "@types/dom-webcodecs": "^0.1.19",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "^4.5.0",
+    "concurrently": "^9.0.0",
+    "typescript": "^5.8.0",
+    "vite": "^6.3.0"
+  }
+}

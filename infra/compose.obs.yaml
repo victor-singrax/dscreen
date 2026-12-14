@@ -1,0 +1,39 @@
+services:
+  api:
+    environment:
+      OBS_ENABLED: 'true'
+      OBS_WHIP_ENABLED: '${OBS_WHIP_ENABLED:-false}'
+  livekit:
+    depends_on:
+      redis:
+        condition: service_healthy
+  redis:
+    image: redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    network_mode: host
+    command: ['redis-server', '--bind', '127.0.0.1', '--appendonly', 'yes']
+    volumes:
+      - obs_redis:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 3s
+      timeout: 2s
+      retries: 10
+  ingress:
+    image: livekit/ingress:v1.6.0
+    network_mode: host
+    env_file:
+      - .env
+    environment:
+      INGRESS_CONFIG_FILE: /etc/dscreen/ingress.yaml
+      LIVEKIT_WS_URL: ws://127.0.0.1:7880
+    volumes:
+      - ./ingress.obs.yaml:/etc/dscreen/ingress.yaml:ro
+    depends_on:
+      redis:
+        condition: service_healthy
+      livekit:
+        condition: service_started
+    restart: unless-stopped
+volumes:
+  obs_redis:

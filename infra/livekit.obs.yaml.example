@@ -1,0 +1,6 @@
+# Acrescente estas chaves a infra/livekit.yaml ao ativar os serviços de OBS.
+redis:
+  address: 127.0.0.1:6379
+ingress:
+  rtmp_base_url: rtmp://dscreen.example.com:1935/live
+  whip_base_url: https://dscreen.example.com/whip

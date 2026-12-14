@@ -1,17 +1,19 @@
 # DScreen
 
-Compartilhe a tela, a câmera ou uma live do OBS em salas pelo navegador. O DScreen também funciona como uma **Activity do Discord**. Quem abre a Activity e quem entra pelo navegador na sala do mesmo canal pode assistir junto.
+**Compartilhe sua tela e câmera em poucos cliques**, direto pelo navegador ou pela **Activity do Discord**. Abra uma sala, chame seus amigos e comece a transmitir pelo próprio DScreen. Quem entra pelo site na sala do mesmo canal pode assistir junto de quem abriu a Activity.
+
+O OBS é uma opção adicional para quem já usa cenas e fontes próprias. Para transmitir pelo DScreen, basta o navegador.
 
 ## Por que eu fiz este projeto
 
-Eu criei o DScreen como um projeto pessoal para usar com meus amigos no meu servidor do Discord. Queria abrir uma sala, compartilhar a tela ou transmitir pelo OBS e continuar conversando com a galera na call. Na minha instalação, o projeto roda numa máquina virtual da Oracle Cloud para ficar disponível 24/7. Você pode hospedar sua própria instância no provedor que quiser, em um VPS ou em um servidor seu, desde que ele tenha conectividade pública e atenda aos requisitos abaixo.
+Eu criei o DScreen como um projeto pessoal para usar com meus amigos no meu servidor do Discord. Queria que qualquer amigo pudesse abrir uma sala, compartilhar a tela em poucos cliques e continuar conversando com a galera na call. A integração com o OBS veio como alternativa para quem queria usar uma cena montada. Na minha instalação, o projeto roda numa máquina virtual da Oracle Cloud para ficar disponível 24/7. Você pode hospedar sua própria instância no provedor que quiser, em um VPS ou em um servidor seu, desde que ele tenha conectividade pública e atenda aos requisitos abaixo.
 
 **Uso de IA.** Usei assistentes de IA durante toda a criação do DScreen, desde a concepção até a implementação, os ajustes de interface, a configuração da infraestrutura, os testes e a documentação. A ideia e as decisões sobre como eu queria usar o app partiram da minha experiência com meus amigos. O código e a documentação publicados são resultado desse processo de desenvolvimento assistido por IA.
 
 ## Sumário
 
 - [Usar o DScreen](#usar-o-dscreen)
-- [Transmitir pelo OBS](#transmitir-pelo-obs)
+- [Opção adicional: transmitir pelo OBS](#opção-adicional-transmitir-pelo-obs)
 - [Rodar localmente](#rodar-localmente)
 - [Hospedar em um servidor](#hospedar-em-um-servidor)
 - [Configurar a Activity no Discord](#configurar-a-activity-no-discord)
@@ -48,9 +50,9 @@ No player, arraste a câmera pela alça superior e redimensione pelo canto infer
 
 O nick não é uma identidade verificada. Salas comuns protegidas exibem seu nome na lista, mas exigem senha para entrar. As salas integradas ficam acessíveis por nick no site da instância. Para uso restrito, controle o acesso à instância inteira, considerando que o proxy do Discord precisa alcançar o endereço configurado na Activity.
 
-## Transmitir pelo OBS
+## Opção adicional: transmitir pelo OBS
 
-O administrador precisa habilitar os serviços opcionais de OBS na [hospedagem](#hospedar-em-um-servidor). A TV, tela ou câmera que aparecerá na live é definida pelas fontes da sua cena no OBS.
+Use esta opção se quiser transmitir uma cena do OBS para o DScreen. O administrador precisa habilitar os serviços opcionais de OBS na [hospedagem](#hospedar-em-um-servidor). As fontes da sua cena determinam o que entra na transmissão.
 
 ### WHIP para baixa latência
 

@@ -4,6 +4,24 @@
 
 O OBS é uma opção adicional para quem já usa cenas e fontes próprias. Para transmitir pelo DScreen, basta o navegador.
 
+## Comece aqui
+
+**No site**
+
+1. Abra o link da instância, digite um nick e entre ou crie uma sala.
+2. Clique em **Compartilhar tela** e escolha o que mostrar. Se quiser, ligue a câmera ou o microfone.
+3. Use **Copiar convite** para mandar o link aos amigos. Quem só vai assistir pode abrir o convite, digitar um nick e entrar.
+
+**No Discord**
+
+1. Entre no canal e abra o **DScreen** no iniciador de apps do Discord.
+2. Clique em **Transmitir**. Na aba que abrir, escolha a tela ou ligue a câmera.
+3. Deixe essa aba aberta e volte para o Discord. A conversa continua na call.
+
+Veja o [guia de uso](#usar-o-dscreen) para conhecer os controles do player.
+
+**Quer montar sua própria instância?** Vá direto para [Hospedar em um servidor](#hospedar-em-um-servidor). Depois, se quiser usar no Discord, siga o [guia da Activity](#configurar-a-activity-no-discord). O [guia do OBS](#opção-adicional-transmitir-pelo-obs) fica à parte para quem quiser usar essa opção.
+
 ## Por que eu fiz este projeto
 
 Eu criei o DScreen como um projeto pessoal para usar com meus amigos no meu servidor do Discord. Queria que qualquer amigo pudesse abrir uma sala, compartilhar a tela em poucos cliques e continuar conversando com a galera na call. A integração com o OBS veio como alternativa para quem queria usar uma cena montada. Na minha instalação, o projeto roda numa máquina virtual da Oracle Cloud para ficar disponível 24/7. Você pode hospedar sua própria instância no provedor que quiser, em um VPS ou em um servidor seu, desde que ele tenha conectividade pública e atenda aos requisitos abaixo.
